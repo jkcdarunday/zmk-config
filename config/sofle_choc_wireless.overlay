@@ -1,0 +1,28 @@
+#include <zephyr/dt-bindings/pinctrl/nrf-pinctrl.h>
+
+// Swap the encoder phases to match the wireless PCB's rotation direction.
+&left_encoder {
+    a-gpios = <&pro_micro 20 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+    b-gpios = <&pro_micro 21 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+};
+
+&right_encoder {
+    a-gpios = <&pro_micro 21 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+    b-gpios = <&pro_micro 20 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+};
+
+&spi3_default {
+    group1 {
+        psels = <NRF_PSEL(SPIM_MOSI, 0, 8)>;
+    };
+};
+
+&spi3_sleep {
+    group1 {
+        psels = <NRF_PSEL(SPIM_MOSI, 0, 8)>;
+    };
+};
+
+&led_strip {
+    chain-length = <30>;
+};
