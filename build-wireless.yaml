@@ -1,0 +1,17 @@
+# The reusable workflow builds from a workspace containing the config directory.
+---
+include:
+  - board: nice_nano//zmk
+    shield: sofle_left
+    snippet: studio-rpc-usb-uart
+    cmake-args: >-
+      -DCONFIG_ZMK_STUDIO=y
+      -DEXTRA_DTC_OVERLAY_FILE="$PWD/config/sofle_choc_wireless.overlay"
+    artifact-name: sofle_left-wireless
+  - board: nice_nano//zmk
+    shield: sofle_right
+    cmake-args: -DEXTRA_DTC_OVERLAY_FILE="$PWD/config/sofle_choc_wireless.overlay"
+    artifact-name: sofle_right-wireless
+  - board: nice_nano//zmk
+    shield: settings_reset
+    artifact-name: settings_reset-wireless

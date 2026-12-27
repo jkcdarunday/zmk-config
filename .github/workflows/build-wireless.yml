@@ -1,0 +1,9 @@
+name: Build Sofle Choc Wireless firmware
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  build:
+    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@main
+    with:
+      build_matrix_path: build-wireless.yaml
+      archive_name: firmware-wireless
